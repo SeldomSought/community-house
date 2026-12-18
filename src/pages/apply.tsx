@@ -1,6 +1,7 @@
 import React, { useState, useEffect, FormEvent } from 'react';
 import Layout from '@theme/Layout';
-import { roomTypes, formatPrice } from '@site/src/data/bedrooms';
+import { roomTypes, formatPrice } from '@site/src/data/roomTypes';
+import { contactEmail, mailto } from '@site/src/data/site';
 
 // Configure your Formspree form ID here
 // Get one at https://formspree.io - it looks like: xrgvkpzn
@@ -540,9 +541,7 @@ export default function ApplyPage(): JSX.Element {
           <p style={{ color: 'var(--ink-soft)', fontStyle: 'italic', margin: '0 auto' }}>
             We usually reply within a day or two. If it can't wait, email us
             at{' '}
-            <a href="mailto:house@fellowshipatx.com">
-              house@fellowshipatx.com
-            </a>
+            <a href={mailto()}>{contactEmail}</a>
           </p>
         </div>
       </main>
