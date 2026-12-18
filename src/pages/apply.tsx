@@ -1,5 +1,6 @@
-import React, { useState, FormEvent } from 'react';
+import React, { useState, useEffect, FormEvent } from 'react';
 import Layout from '@theme/Layout';
+import { roomTypes, formatPrice } from '@site/src/data/bedrooms';
 
 // Configure your Formspree form ID here
 // Get one at https://formspree.io - it looks like: xrgvkpzn
@@ -49,6 +50,15 @@ export default function ApplyPage(): JSX.Element {
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [formData, setFormData] = useState<FormData>(emptyForm);
+
+  // "Book a tour" buttons link here as /apply?room=medium-room, so the
+  // room picker starts on the room they clicked.
+  useEffect(() => {
+    const room = new URLSearchParams(window.location.search).get('room');
+    if (room && roomTypes.some((t) => t.formValue === room)) {
+      setFormData((prev) => ({ ...prev, membership: room }));
+    }
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -305,9 +315,13 @@ export default function ApplyPage(): JSX.Element {
                 style={inputStyle}
               >
                 <option value="">Select a room</option>
-                <option value="cozy-room">Cozy Room, $850/mo</option>
-                <option value="medium-room">Medium Sized Room, $950/mo</option>
-                <option value="en-suite">En Suite, $1,250/mo</option>
+                {roomTypes.map((t) => (
+                  <option key={t.id} value={t.formValue}>
+                    {`${t.name}, ${formatPrice(t.priceFrom)}${
+                      t.priceTo ? `–${formatPrice(t.priceTo)}` : ''
+                    }/mo`}
+                  </option>
+                ))}
               </select>
             </div>
 

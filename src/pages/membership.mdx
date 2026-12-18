@@ -1,58 +1,28 @@
 ---
 title: Rooms & Pricing
-description: Rooms open now at The Fellowship in Travis Heights, Austin, from $850 to $1,250 a month.
+description: Rooms at The Fellowship in Travis Heights, Austin, from $850 to $1,250 a month, and which ones are open right now.
 ---
 
 import Link from '@docusaurus/Link';
+import { RoomTypes, OpenRooms, PriceRange } from '@site/src/components/RoomPricing';
 
 # Rooms & Pricing
 
-We have three rooms open right now, from $850 to $1,250 a month. One has its own bathroom and the other two share. Two of the three open onto a balcony.
+Rooms run <PriceRange /> a month plus utilities. What you pay depends on the size of the room, whether the bathroom is yours, and which of the three houses it's in.
 
 ---
 
-## Available Rooms
+## Open Right Now
 
-<div className="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-6 tw-my-8">
-  <div className="feature-card room-card">
-    <span className="room-card__label">Cozy Room</span>
-    <h3 className="room-card__price">$850</h3>
-    <p className="room-card__terms">a month, plus utilities</p>
-    <ul className="room-card__list">
-      <li>Your own bedroom</li>
-      <li>Shared bathroom</li>
-      <li>Everything in the house is yours to use</li>
-      <li>Some furniture if you need it</li>
-    </ul>
-    <Link to="/apply" className="btn btn-primary">Book a tour</Link>
-  </div>
+<OpenRooms />
 
-  <div className="feature-card room-card room-card--featured">
-    <span className="room-card__label">Medium Sized Room</span>
-    <h3 className="room-card__price">$950</h3>
-    <p className="room-card__terms">a month, plus utilities</p>
-    <ul className="room-card__list">
-      <li>Your own bedroom</li>
-      <li>Opens onto the balcony</li>
-      <li>Shared bathroom</li>
-      <li>Everything in the house is yours to use</li>
-    </ul>
-    <Link to="/apply" className="btn btn-primary">Book a tour</Link>
-  </div>
+---
 
-  <div className="feature-card room-card">
-    <span className="room-card__label">En Suite</span>
-    <h3 className="room-card__price">$1,250</h3>
-    <p className="room-card__terms">a month, plus utilities</p>
-    <ul className="room-card__list">
-      <li>The biggest bedroom of the three</li>
-      <li>A bathroom that's only yours</li>
-      <li>Everything in the house is yours to use</li>
-      <li>Some furniture if you need it</li>
-    </ul>
-    <Link to="/apply" className="btn btn-primary">Book a tour</Link>
-  </div>
-</div>
+## Room Types
+
+Every bedroom here falls into one of these three.
+
+<RoomTypes />
 
 ---
 
