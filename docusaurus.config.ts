@@ -1,24 +1,22 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import { openBedrooms, formatPrice, countWord } from './src/data/bedrooms.ts';
+import { roomTypes, formatPrice } from './src/data/roomTypes.ts';
+import { contactEmail, mailto } from './src/data/site.ts';
 
-// The top banner is built from src/data/bedrooms.ts. It lists how many rooms
-// are open and the lowest open price, and hides itself when nothing is open.
-// Its id changes with the set of open rooms, so anyone who closed the banner
-// sees it again when a different room opens up.
-const openRooms = openBedrooms();
-const announcementBar = openRooms.length
-  ? {
-      id: `open-rooms-${openRooms.map((b) => b.id).join('-')}`,
-      content: `${countWord(openRooms.length)} ${
-        openRooms.length === 1 ? 'room is' : 'rooms are'
-      } open right now, from ${formatPrice(openRooms[0].price)} a month. <a href="/membership">See the rooms</a>`,
-      backgroundColor: '#173A77',
-      textColor: '#F3EEE3',
-      isCloseable: true,
-    }
-  : undefined;
+// The top banner gives the lowest room price (from src/data/roomTypes.ts)
+// and points people to email or apply to ask what's open. It doesn't say
+// which rooms are free, so it never goes out of date.
+const lowestPrice = Math.min(...roomTypes.map((t) => t.priceFrom));
+const announcementBar = {
+  id: 'rooms-pricing',
+  content: `Rooms from ${formatPrice(lowestPrice)} a month. <a href="${mailto(
+    'Room availability',
+  )}">Email us</a> or <a href="/apply">apply</a> to ask what's open.`,
+  backgroundColor: '#173A77',
+  textColor: '#F3EEE3',
+  isCloseable: true,
+};
 
 // =============================================================================
 // DEPLOYMENT CONFIGURATION
@@ -281,7 +279,7 @@ const config: Config = {
             },
             {
               label: 'Email Us',
-              href: 'mailto:house@fellowshipatx.com',
+              href: `mailto:${contactEmail}`,
             },
           ],
         },

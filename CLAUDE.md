@@ -53,7 +53,9 @@ Use conventional commits:
 | Add/edit features | `src/data/features.json` |
 | Edit homepage | `src/pages/index.tsx` |
 | Edit about page | `src/pages/about.mdx` |
-| Edit membership/pricing | `src/pages/membership.mdx` |
+| Edit membership/pricing page copy | `src/pages/membership.mdx` |
+| Change room types or prices | `src/data/roomTypes.ts` (cards, apply form, banner and price ranges all read it) |
+| Change the contact email | `src/data/site.ts` |
 | Edit location info | `src/pages/location.mdx` |
 | Add blog post | `blog/YYYY-MM-DD-title.mdx` |
 | Add room documentation | `docs/spaces/room-name.mdx` |
