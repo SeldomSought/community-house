@@ -1,6 +1,24 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import { openBedrooms, formatPrice, countWord } from './src/data/bedrooms.ts';
+
+// The top banner is built from src/data/bedrooms.ts. It lists how many rooms
+// are open and the lowest open price, and hides itself when nothing is open.
+// Its id changes with the set of open rooms, so anyone who closed the banner
+// sees it again when a different room opens up.
+const openRooms = openBedrooms();
+const announcementBar = openRooms.length
+  ? {
+      id: `open-rooms-${openRooms.map((b) => b.id).join('-')}`,
+      content: `${countWord(openRooms.length)} ${
+        openRooms.length === 1 ? 'room is' : 'rooms are'
+      } open right now, from ${formatPrice(openRooms[0].price)} a month. <a href="/membership">See the rooms</a>`,
+      backgroundColor: '#173A77',
+      textColor: '#F3EEE3',
+      isCloseable: true,
+    }
+  : undefined;
 
 // =============================================================================
 // DEPLOYMENT CONFIGURATION
@@ -280,15 +298,7 @@ const config: Config = {
       disableSwitch: true,
       respectPrefersColorScheme: false,
     },
-    announcementBar: {
-      id: 'announcement',
-      // Use computed baseUrl for the link
-      content:
-        'We have rooms open right now, starting at $850 a month. <a href="/apply">Apply here</a>',
-      backgroundColor: '#173A77',
-      textColor: '#F3EEE3',
-      isCloseable: true,
-    },
+    announcementBar,
   } satisfies Preset.ThemeConfig,
 };
 
